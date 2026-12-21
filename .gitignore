@@ -1,0 +1,16 @@
+# ARA 3005 — Dreamer · Dragons (local-first static agent)
+# Dependencies / tooling (none required, but keep the tree clean)
+node_modules/
+.npm/
+# Local exports and private journals — never commit personal dream data
+*.local.json
+exports/
+journal/
+# Editor and OS noise
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+# Logs and temp files
+*.log
+tmp/
