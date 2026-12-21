@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARA 3005 · Dreamer · Dragons</title><meta name="description" content="Serpents of myth, symbols of luck, and one very real giant lizard">
+<style>
+:root{--c:#991b1b;--soft:#fee2e2}*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--soft);color:#1c1917}
+header{background:var(--c);color:#fff;padding:1.2rem}header h1{margin:.2rem 0;font-size:1.5rem}.icon{font-size:2.2rem}
+main{max-width:960px;margin:auto;padding:1rem;display:grid;gap:1rem}section{background:#fff;border-radius:14px;padding:1rem;box-shadow:0 2px 8px #0002}
+button,select,input,textarea{font:inherit;padding:.45rem .6rem;border-radius:8px;border:1px solid #a8a29e}button{background:var(--c);color:#fff;border:0;cursor:pointer;margin:.15rem}
+button.ghost{background:#fff;color:var(--c);border:1px solid var(--c)}button.done{opacity:.45}
+.card{border:1px solid #e7e5e4;border-radius:10px;padding:.7rem;margin:.5rem 0}label{display:block;margin:.4rem 0}
+textarea{width:100%;min-height:90px}footer{text-align:center;padding:1rem;color:#57534e}
+.layout1 section{border-left:6px solid var(--c)}.layout2 section{border-top:6px solid var(--c)}
+.layout3 main{max-width:760px}.layout3 section{border-radius:4px}.layout4 section{border:2px dashed var(--c)}
+.tl{border-left:4px solid var(--c);margin-left:.6rem;padding-left:1rem}.tl div{margin:.6rem 0}
+</style></head><body class="layout0">
+<header><div class="icon">🐉</div><h1 id="h1"></h1><p id="tag"></p>
+<label>🌐 <select id="lang"><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option></select></label></header>
+<main>
+<section><h2 id="toolH"></h2><div id="tool" data-tool="dragons"></div></section>
+<section><h2 id="factsH"></h2><input id="q" type="search" style="width:100%"><div id="facts"></div></section>
+<section><h2 id="quizH"></h2><div id="quiz"></div><button id="check"></button> <strong id="score"></strong><div id="feedback"></div></section>
+<section><h2 id="notesH"></h2><textarea id="notes"></textarea><p id="saveNote"></p></section>
+</main><footer>ARA 3005 · <a href="https://allyxzs.github.io/ara3099/" id="home"></a></footer>
+<script>
+const D={"num": 3005, "role": 0, "theme": "dragons", "kind": "gen", "content": {"facts": [{"en": "In Chinese tradition, the lung dragon is generally a benevolent symbol linked to rain, water and good luck, unlike many European dragons in medieval tales.", "es": "En la tradición china, el dragón lung es generalmente un símbolo benevolente vinculado a la lluvia, el agua y la buena suerte, a diferencia de muchos dragones europeos de los cuentos medievales.", "pt": "Na tradição chinesa, o dragão lung é geralmente um símbolo benevolente ligado à chuva, à água e à boa sorte, diferente de muitos dragões europeus dos contos medievais."}, {"en": "The word 'dragon' comes from Greek drakon, meaning a serpent or giant seer-like snake in ancient stories.", "es": "La palabra 'dragón' viene del griego drakon, que significaba serpiente en las historias antiguas.", "pt": "A palavra 'dragão' vem do grego drakon, que significava serpente nas histórias antigas."}, {"en": "The Komodo dragon is a real animal: the world's largest living lizard, native to a few Indonesian islands.", "es": "El dragón de Komodo es un animal real: el lagarto vivo más grande del mundo, nativo de algunas islas de Indonesia.", "pt": "O dragão-de-Komodo é um animal real: o maior lagarto vivo do mundo, nativo de algumas ilhas da Indonésia."}, {"en": "A red dragon, Y Ddraig Goch, appears on the national flag of Wales.", "es": "Un dragón rojo, Y Ddraig Goch, aparece en la bandera nacional de Gales.", "pt": "Um dragão vermelho, Y Ddraig Goch, aparece na bandeira nacional do País de Gales."}, {"en": "In Japanese folklore, ryu dragons are often associated with water, rain and the sea.", "es": "En el folclore japonés, los dragones ryu se asocian a menudo con el agua, la lluvia y el mar.", "pt": "No folclore japonês, os dragões ryu são frequentemente associados à água, à chuva e ao mar."}, {"en": "Smaug, the treasure-hoarding dragon in J.R.R. Tolkien's The Hobbit (1937), is a fictional character, not a creature from folklore records.", "es": "Smaug, el dragón que guarda tesoros en El hobbit (1937), de J.R.R. Tolkien, es un personaje ficticio, no una criatura de registros folclóricos.", "pt": "Smaug, o dragão que guarda tesouros em O Hobbit (1937), de J.R.R. Tolkien, é um personagem fictício, não uma criatura de registros folclóricos."}], "items": [{"detail": {"en": "The classic storybook dragon that breathes flames and guards a hoard. A favourite villain — or misunderstood hero — in fantasy.", "es": "El dragón clásico de los cuentos que escupe llamas y guarda un tesoro. Villano favorito — o héroe incomprendido — de la fantasía.", "pt": "O dragão clássico dos contos que cospe chamas e guarda um tesouro. Vilão favorito — ou herói incompreendido — da fantasia."}, "name": {"en": "Fire Dragon (Fiction)", "es": "Dragón de Fuego (Ficción)", "pt": "Dragão de Fogo (Ficção)"}}, {"detail": {"en": "A long, finned dragon imagined living in deep water, inspired by sea-serpent tales and water dragons of folklore.", "es": "Dragón largo y con aletas imaginado viviendo en aguas profundas, inspirado en cuentos de serpientes marinas y dragones del agua del folclore.", "pt": "Dragão longo e com nadadeiras imaginado vivendo em águas profundas, inspirado em contos de serpentes marinhas e dragões da água do folclore."}, "name": {"en": "Sea Dragon (Fiction)", "es": "Dragón Marino (Ficción)", "pt": "Dragão Marinho (Ficção)"}}, {"detail": {"en": "A gentle, moss-covered dragon invented for modern stories to protect old trees and lost travellers.", "es": "Dragón gentil cubierto de musgo, inventado para historias modernas para proteger árboles antiguos y viajeros perdidos.", "pt": "Dragão gentil coberto de musgo, inventado para histórias modernas para proteger árvores antigas e viajantes perdidos."}, "name": {"en": "Forest Guardian (Fiction)", "es": "Guardián del Bosque (Ficción)", "pt": "Guardião da Floresta (Ficção)"}}, {"detail": {"en": "A sparkling dragon with gem-like scales, common in games and fantasy art. Its 'crystal breath' is pure invention.", "es": "Dragón brillante con escamas como gemas, común en juegos y arte de fantasía. Su 'aliento de cristal' es pura invención.", "pt": "Dragão brilhante com escamas como gemas, comum em jogos e arte de fantasia. Seu 'sopro de cristal' é pura invenção."}, "name": {"en": "Crystal Dragon (Fiction)", "es": "Dragón de Cristal (Ficción)", "pt": "Dragão de Cristal (Ficção)"}}, {"detail": {"en": "A steampunk-style dragon built from gears, brass and steam in imaginative fiction — engineering meets myth.", "es": "Dragón de estilo steampunk construido con engranajes, latón y vapor en la ficción imaginativa: la ingeniería se encuentra con el mito.", "pt": "Dragão em estilo steampunk construído com engrenagens, latão e vapor na ficção imaginativa — engenharia encontra o mito."}, "name": {"en": "Clockwork Dragon (Fiction)", "es": "Dragón Mecánico (Ficción)", "pt": "Dragão Mecânico (Ficção)"}}, {"detail": {"en": "A soft, sky-dwelling dragon imagined riding storms and hiding in mist, echoing rain-bringing dragons of East Asian folklore.", "es": "Dragón suave del cielo, imaginado cabalgando tormentas y escondiéndose en la niebla, evocando a los dragones que traen lluvia del folclore de Asia oriental.", "pt": "Dragão macio do céu, imaginado cavalgando tempestades e se escondendo na névoa, ecoando dragões que trazem chuva do folclore do leste asiático."}, "name": {"en": "Cloud Dragon (Fiction)", "es": "Dragón de las Nubes (Ficción)", "pt": "Dragão das Nuvens (Ficção)"}}], "name": {"en": "Dragons", "es": "Dragones", "pt": "Dragões"}, "quiz": [{"answer": 1, "options": [{"en": "Smaug", "es": "Smaug", "pt": "Smaug"}, {"en": "The Komodo dragon", "es": "El dragón de Komodo", "pt": "O dragão-de-Komodo"}, {"en": "The Welsh red dragon", "es": "El dragón rojo galés", "pt": "O dragão vermelho galês"}], "q": {"en": "Which dragon is a real living animal?", "es": "¿Qué dragón es un animal vivo real?", "pt": "Qual dragão é um animal vivo real?"}}, {"answer": 0, "options": [{"en": "Rain, water and good luck", "es": "Lluvia, agua y buena suerte", "pt": "Chuva, água e boa sorte"}, {"en": "Hoarding gold in caves", "es": "Guardar oro en cuevas", "pt": "Guardar ouro em cavernas"}, {"en": "Breathing fire on castles", "es": "Escupir fuego sobre castillos", "pt": "Cuspir fogo em castelos"}], "q": {"en": "In Chinese tradition, the lung dragon is mainly linked to what?", "es": "En la tradición china, ¿con qué se vincula principalmente el dragón lung?", "pt": "Na tradição chinesa, o dragão lung é ligado principalmente a quê?"}}, {"answer": 2, "options": [{"en": "On the flag of Japan", "es": "En la bandera de Japón", "pt": "Na bandeira do Japão"}, {"en": "On the flag of Indonesia", "es": "En la bandera de Indonesia", "pt": "Na bandeira da Indonésia"}, {"en": "On the flag of Wales", "es": "En la bandera de Gales", "pt": "Na bandeira do País de Gales"}], "q": {"en": "Where does a red dragon appear as a national symbol?", "es": "¿Dónde aparece un dragón rojo como símbolo nacional?", "pt": "Onde um dragão vermelho aparece como símbolo nacional?"}}], "tagline": {"en": "Serpents of myth, symbols of luck, and one very real giant lizard", "es": "Serpientes del mito, símbolos de suerte y un lagarto gigante muy real", "pt": "Serpentes do mito, símbolos de sorte e um lagarto gigante bem real"}, "terms": [{"def": {"en": "In heraldry and fantasy, a dragon-like creature with two legs, wings and a barbed tail.", "es": "En heráldica y fantasía, criatura parecida a un dragón, con dos patas, alas y cola con aguijón.", "pt": "Na heráldica e na fantasia, criatura parecida com dragão, com duas pernas, asas e cauda com ferrão."}, "term": {"en": "Wyvern", "es": "Wyvern", "pt": "Wyvern"}}, {"def": {"en": "The Chinese dragon, a benevolent symbol of rain, water and luck in tradition.", "es": "El dragón chino, símbolo benevolente de lluvia, agua y suerte en la tradición.", "pt": "O dragão chinês, símbolo benevolente de chuva, água e sorte na tradição."}, "term": {"en": "Lung", "es": "Lung", "pt": "Lung"}}, {"def": {"en": "The pile of treasure a storybook dragon guards, a motif in tales like Beowulf and The Hobbit.", "es": "La pila de tesoro que guarda un dragón de cuento, motivo en historias como Beowulf y El hobbit.", "pt": "A pilha de tesouro que um dragão dos contos guarda, motivo em histórias como Beowulf e O Hobbit."}, "term": {"en": "Hoard", "es": "Tesoro Guardado", "pt": "Tesouro Guardado"}}, {"def": {"en": "Greek word for serpent, the root of 'dragon' in many European languages.", "es": "Palabra griega para serpiente, raíz de 'dragón' en muchas lenguas europeas.", "pt": "Palavra grega para serpente, raiz de 'dragão' em muitas línguas europeias."}, "term": {"en": "Drakon", "es": "Drakon", "pt": "Drakon"}}]}, "str": {"en": {"facts": "Facts & lore", "search": "Search facts…", "quiz": "Quiz", "score": "Score", "check": "Check answers", "tool": "Creative tool", "notes": "My notes", "fav": "Favorite", "save": "Saved locally in your browser.", "correct": "Correct!", "wrong": "Not quite.", "home": "Catalog hub", "generate": "Generate", "again": "Generate another", "seed": "Seed word (optional)", "name": "Name", "title": "Title", "detail": "Detail", "date": "Date", "add": "Add entry", "records": "My journal", "remove": "Remove", "question": "Ask a fictional question…", "oracleNote": "Fictional oracle for fun and storytelling — not a prediction.", "mapNote": "Imaginary map generated from your seed.", "power": "Power", "wisdom": "Wisdom", "courage": "Courage", "mystery": "Mystery", "sheet": "Character sheet", "elements": "Elements", "copyHint": "Copy your creation into your notes to keep it."}, "pt": {"facts": "Fatos & folclore", "search": "Buscar fatos…", "quiz": "Quiz", "score": "Pontos", "check": "Conferir respostas", "tool": "Ferramenta criativa", "notes": "Minhas notas", "fav": "Favorito", "save": "Salvo localmente no seu navegador.", "correct": "Correto!", "wrong": "Não foi dessa vez.", "home": "Hub catálogo", "generate": "Gerar", "again": "Gerar outro", "seed": "Palavra-semente (opcional)", "name": "Nome", "title": "Título", "detail": "Detalhe", "date": "Data", "add": "Adicionar registro", "records": "Meu diário", "remove": "Remover", "question": "Faça uma pergunta fictícia…", "oracleNote": "Oráculo fictício, para diversão e histórias — não é previsão.", "mapNote": "Mapa imaginário gerado da sua semente.", "power": "Poder", "wisdom": "Sabedoria", "courage": "Coragem", "mystery": "Mistério", "sheet": "Ficha de personagem", "elements": "Elementos", "copyHint": "Copie sua criação para as notas para guardá-la."}, "es": {"facts": "Datos y folclore", "search": "Buscar datos…", "quiz": "Cuestionario", "score": "Puntos", "check": "Revisar respuestas", "tool": "Herramienta creativa", "notes": "Mis notas", "fav": "Favorito", "save": "Guardado localmente en tu navegador.", "correct": "¡Correcto!", "wrong": "No es esa.", "home": "Hub catálogo", "generate": "Generar", "again": "Generar otro", "seed": "Palabra semilla (opcional)", "name": "Nombre", "title": "Título", "detail": "Detalle", "date": "Fecha", "add": "Añadir registro", "records": "Mi diario", "remove": "Quitar", "question": "Haz una pregunta ficticia…", "oracleNote": "Oráculo ficticio, para divertirse e inventar historias: no es una predicción.", "mapNote": "Mapa imaginario generado desde tu semilla.", "power": "Poder", "wisdom": "Sabiduría", "courage": "Valor", "mystery": "Misterio", "sheet": "Ficha de personaje", "elements": "Elementos", "copyHint": "Copia tu creación en tus notas para guardarla."}}, "toolTitle": {"en": "Dragon generator", "pt": "Gerador de dragões", "es": "Generador de dragones"}, "roleNames": {"en": "Dreamer", "pt": "Sonhador", "es": "Soñador"}};
+const NS='ara3005:';
+let lang=localStorage.getItem(NS+'lang')||'en';
+const $=id=>document.getElementById(id);
+const S=()=>D.str[lang], C=()=>D.content;
+const escH=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function elementsHTML(){return '<h3>'+S().elements+'</h3>'+C().items.map(i=>`<div class="card"><strong>${escH(i.name[lang])}</strong><br>${escH(i.detail[lang])}</div>`).join('')+'<h3>'+S().facts+'</h3>'+C().terms.map(t=>`<div class="card"><strong>${escH(t.term[lang])}</strong> — ${escH(t.def[lang])}</div>`).join('')}
+const SYL=['ara','bel','cor','dra','el','fen','gal','hal','ith','jor','kel','lum','mir','nor','or','pel','quel','rin','sel','thor','ul','vel','wyn','yor','zel','an','is','on','ia','ea'];
+function seeded(str){let h=2166136261;for(const c of String(str)){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return()=>{h=Math.imul(h^h>>>15,2246822507);h^=h>>>13;return(h>>>0)/4294967296}}
+function makeName(r){const n=2+Math.floor(r()*2);let s='';for(let i=0;i<n;i++)s+=SYL[Math.floor(r()*SYL.length)];return s[0].toUpperCase()+s.slice(1)}
+function pick(r,a){return a[Math.floor(r()*a.length)]}
+function tool(){
+ const el=$('tool'), k=D.kind;
+ if(k==='gen'||k==='story'){
+  el.innerHTML=`<label>${S().seed} <input id="seed"></label><button id="gen">${S().generate}</button><div class="card" id="out"></div><p><small>${S().copyHint}</small></p>${elementsHTML()}`;
+  $('gen').onclick=()=>{const r=seeded(($('seed').value||Math.random())+D.num);const i=pick(r,C().items),t=pick(r,C().terms),f=pick(r,C().facts)[lang];
+   $('out').innerHTML=`<strong>${makeName(r)}</strong> — ${escH(i.name[lang])}<br>${escH(i.detail[lang])}<br><em>${escH(t.term[lang])}: ${escH(t.def[lang])}</em><br>${escH(f)}`};
+ }
+ else if(k==='journal'){
+  el.innerHTML=`<label>${S().date} <input id="d1" type="date"></label><label>${S().title} <input id="t1"></label><label>${S().detail} <input id="t2"></label>
+  <button id="add">${S().add}</button> <button id="gen" class="ghost">${S().generate}</button><div class="card" id="out"></div><h3>${S().records}</h3><ul id="list"></ul>${elementsHTML()}`;
+  const draw=()=>{const a=JSON.parse(localStorage.getItem(NS+'journal')||'[]');
+   $('list').innerHTML=a.map((r,x)=>`<li><strong>${escH(r.d||'')}</strong> ${escH(r.t)} — ${escH(r.x)} <button data-rm="${x}" class="ghost">${S().remove}</button></li>`).join('');
+   $('list').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{a.splice(+b.dataset.rm,1);localStorage.setItem(NS+'journal',JSON.stringify(a));draw()})};
+  $('add').onclick=()=>{if(!$('t1').value.trim())return;const a=JSON.parse(localStorage.getItem(NS+'journal')||'[]');
+   a.unshift({d:$('d1').value,t:$('t1').value,x:$('t2').value});localStorage.setItem(NS+'journal',JSON.stringify(a));$('t1').value=$('t2').value='';draw()};
+  $('gen').onclick=()=>{const r=seeded(Math.random()+D.num);const i=pick(r,C().items);$('out').textContent=i.name[lang]+': '+i.detail[lang]};
+  draw();
+ }
+ else if(k==='sheet'){
+  el.innerHTML=`<label>${S().name} <input id="nm"></label><label>${S().title} <select id="sel">${C().items.map((i,x)=>`<option value="${x}">${escH(i.name[lang])}</option>`).join('')}</select></label>
+  ${['power','wisdom','courage','mystery'].map(a=>`<label>${S()[a]} <input type="range" id="st-${a}" min="1" max="10" value="5"> <span id="v-${a}">5</span></label>`).join('')}
+  <button id="gen">${S().generate}</button><div class="card" id="out"></div><p><small>${S().copyHint}</small></p>${elementsHTML()}`;
+  ['power','wisdom','courage','mystery'].forEach(a=>$('st-'+a).oninput=e=>$('v-'+a).textContent=e.target.value);
+  $('gen').onclick=()=>{const i=C().items[$('sel').value];const r=seeded(($('nm').value||'x')+D.num);
+   const stats=['power','wisdom','courage','mystery'].map(a=>S()[a]+' '+'★'.repeat(+$('st-'+a).value)).join(' · ');
+   $('out').innerHTML=`<strong>${escH($('nm').value||makeName(r))}</strong> — ${escH(i.name[lang])}<br>${escH(i.detail[lang])}<br>${stats}`};
+ }
+ else if(k==='map'){
+  el.innerHTML=`<label>${S().seed} <input id="seed"></label><button id="gen">${S().generate}</button><p><small>${S().mapNote}</small></p><div id="map"></div><div class="card" id="out"></div>${elementsHTML()}`;
+  const draw=()=>{const r=seeded(($('seed').value||'ara')+D.num);const cells=[];
+   const glyphs=['·','·','🌲','⛰️','🌊','🏰','✨','🌀','💎','🌙'];
+   for(let y=0;y<10;y++){let row='';for(let x=0;x<16;x++)row+=pick(r,glyphs)+' ';cells.push(row)}
+   $('map').innerHTML=`<pre style="font-size:1.15rem;line-height:1.5;overflow-x:auto;background:#111827;color:#e5e7eb;padding:1rem;border-radius:12px">${cells.join(String.fromCharCode(10))}</pre>`;
+   const i=pick(r,C().items);$('out').innerHTML=`<strong>${makeName(r)}</strong> — ${escH(i.name[lang])}<br>${escH(i.detail[lang])}`};
+  $('gen').onclick=draw;draw();
+ }
+ else if(k==='oracle'){
+  el.innerHTML=`<label>${S().question} <input id="q1" style="width:100%"></label><button id="gen">${S().generate}</button>
+  <div class="card" id="out"></div><p><small>${S().oracleNote}</small></p>${elementsHTML()}`;
+  $('gen').onclick=()=>{const r=seeded(($('q1').value||Math.random())+D.num+Date.now()%7);const i=pick(r,C().items),t=pick(r,C().terms);
+   $('out').innerHTML=`🔮 <strong>${escH(i.name[lang])}</strong><br>${escH(i.detail[lang])}<br><em>${escH(t.term[lang])}: ${escH(t.def[lang])}</em>`};
+ }
+ else if(k==='maze'){
+  el.innerHTML=`<button id="gen">${S().again}</button><div id="maze" style="font-size:1.3rem;line-height:1.35;margin-top:.6rem"></div><p id="msg"></p>${elementsHTML()}`;
+  let grid=[],px=1,py=1;
+  const draw=()=>{$('maze').innerHTML=grid.map((row,y)=>row.map((c,x)=>(x===px&&y===py)?'🧙':c).join('')).join('<br>')};
+  const build=()=>{const W=15,H=11;grid=Array.from({length:H},()=>Array(W).fill('⬛'));
+   const r=seeded(Math.random()+D.num);const stack=[[1,1]];grid[1][1]='⬜';
+   while(stack.length){const [x,y]=stack[stack.length-1];const dirs=[[2,0],[-2,0],[0,2],[0,-2]].filter(([dx,dy])=>x+dx>0&&x+dx<W-1&&y+dy>0&&y+dy<H-1&&grid[y+dy][x+dx]==='⬛');
+    if(!dirs.length){stack.pop();continue}const [dx,dy]=pick(r,dirs);grid[y+dy/2][x+dx/2]='⬜';grid[y+dy][x+dx]='⬜';stack.push([x+dx,y+dy])}
+   grid[H-2][W-2]='💎';px=1;py=1;$('msg').textContent='';draw()};
+  $('gen').onclick=build;build();
+  el.tabIndex=0;el.onkeydown=e=>{const d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(!d)return;e.preventDefault();
+   const nx=px+d[0],ny=py+d[1];if(grid[ny]&&grid[ny][nx]!=='⬛'){px=nx;py=ny;draw();if(grid[py][px]==='💎')$('msg').textContent='💎 '+S().correct}};
+ }
+ else if(k==='hunt'){
+  el.innerHTML=`<button id="gen">${S().generate}</button><div class="card" id="out"></div><div id="opts"></div><p id="msg"></p>${elementsHTML()}`;
+  let target=0,step=0;
+  const start=()=>{step=0;const r=seeded(Math.random()+D.num);target=Math.floor(r()*C().items.length);next()};
+  const next=()=>{const i=C().items[target];$('out').textContent=(step+1)+'/3 — '+i.detail[lang];
+   $('opts').innerHTML=C().items.map((it,x)=>`<button data-x="${x}" class="ghost">${escH(it.name[lang])}</button>`).join('');
+   $('opts').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(+b.dataset.x===target){step++;$('msg').textContent=S().correct;
+     if(step>=3){$('out').textContent='💎 '+S().correct;$('opts').innerHTML=''}else{target=(target+1+Math.floor(Math.random()*5))%C().items.length;next()}}
+    else $('msg').textContent=S().wrong})};
+  $('gen').onclick=start;start();
+ }
+}
+function render(){
+ document.documentElement.lang=lang==='pt'?'pt-BR':lang;$('lang').value=lang;
+ $('h1').textContent=`ARA ${D.num} · ${D.roleNames[lang]} · ${C().name[lang]}`;$('tag').textContent=C().tagline[lang];
+ $('toolH').textContent=S().tool+': '+D.toolTitle[lang];$('factsH').textContent=S().facts;$('q').placeholder=S().search;
+ $('quizH').textContent=S().quiz;$('check').textContent=S().check;$('notesH').textContent=S().notes;$('saveNote').textContent=S().save;$('home').textContent=S().home;
+ const favs=JSON.parse(localStorage.getItem(NS+'favs')||'[]');
+ const drawFacts=()=>{const q=$('q').value.toLowerCase();$('facts').innerHTML=C().facts.map((f,i)=>({f,i})).filter(x=>x.f[lang].toLowerCase().includes(q)).map(x=>`<div class="card">${escH(x.f[lang])} <button data-fav="${x.i}">${favs.includes(x.i)?'★':'☆'} ${S().fav}</button></div>`).join('');
+  $('facts').querySelectorAll('[data-fav]').forEach(b=>b.onclick=()=>{const i=+b.dataset.fav;const a=JSON.parse(localStorage.getItem(NS+'favs')||'[]');const j=a.indexOf(i);j<0?a.push(i):a.splice(j,1);localStorage.setItem(NS+'favs',JSON.stringify(a));render()})};
+ $('q').oninput=drawFacts;drawFacts();
+ $('quiz').innerHTML=C().quiz.map((qq,i)=>`<div class="card"><p>${escH(qq.q[lang])}</p>${qq.options.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${escH(o[lang])}</label>`).join('')}</div>`).join('');
+ $('score').textContent=S().score+': '+(localStorage.getItem(NS+'score')||'0');
+ tool();
+}
+$('check').onclick=()=>{let sc=0;const fb=C().quiz.map((qq,i)=>{const sel=document.querySelector(`input[name=q${i}]:checked`);const ok=sel&&+sel.value===qq.answer;if(ok)sc++;return (i+1)+'. '+(ok?S().correct:S().wrong)});localStorage.setItem(NS+'score',sc);$('score').textContent=S().score+': '+sc+'/3';$('feedback').innerHTML=fb.join('<br>')};
+$('lang').onchange=e=>{lang=e.target.value;localStorage.setItem(NS+'lang',lang);render()};
+$('notes').value=localStorage.getItem(NS+'notes')||'';$('notes').oninput=e=>localStorage.setItem(NS+'notes',e.target.value);
+render();
+</script></body></html>
